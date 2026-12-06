@@ -1,9 +1,23 @@
+# 运行环境与模型（体积大，不进仓库；用 scripts/install_runtime.ps1 安装）
 runtime/
 models/
+
+# 运行产物
 data/
 logs/
+*.log
+*.bak
+.temp/
+
+# Python
 __pycache__/
 *.pyc
 .venv/
+
+# IDE
+.idea/
+.vscode/
+
+# 媒体文件
 *.wav
 *.mp3
