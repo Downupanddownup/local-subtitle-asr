@@ -1,0 +1,51 @@
+# 本地字幕 ASR —— 默认配置
+# 每个参数的含义、默认值理由、调大调小的影响见 README.md 第 4 节。
+
+server:
+  host: "127.0.0.1"
+  port: 18765
+
+paths:
+  models: "models"
+  data: "data"
+  logs: "logs"
+
+model:
+  asr: "models/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch"
+  punc: "models/punc_ct-transformer_zh-cn-common-vocab272727-pytorch"
+  vad: "models/speech_fsmn_vad_zh-cn-16k-common-pytorch"
+  device: "cuda:0"
+
+audio:
+  sample_rate: 16000
+  ffmpeg: "ffmpeg"
+
+slice:
+  # -34 在带轻 BGM 的音频上切出 171 秒长段；-28 切出 99 段、最长 13.1 秒。
+  threshold_db: -28
+  min_length_ms: 2000
+  min_interval_ms: 300
+  hop_size_ms: 10
+  max_sil_kept_ms: 500
+
+segment:
+  # 显存峰值由最长单段决定：13 秒 0.88 GB，171 秒 7.46 GB。
+  max_seconds: 15
+  overlap_ms: 200
+
+asr:
+  # funasr 的 batch_size_s：一批内音频总长上限，控制 padding。
+  batch_seconds: 120
+
+line:
+  max_chars: 18
+
+gap:
+  # 短于 1.5 秒的空档不记，避免上千条噪声。
+  min_record_seconds: 1.5
+  # 短于 0.5 秒的空档把上一条结束延后，避免字幕闪一下。
+  close_below_seconds: 0.5
+  close_lead_seconds: 0.08
+
+upload:
+  max_mb: 500
